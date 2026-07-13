@@ -35,8 +35,7 @@ export default function Approach() {
           <Photo
             src={approachPhoto}
             alt="Hands mid-tattoo, close up"
-            ratio="736/1084"
-            className="w-full"
+            className="w-full self-center"
           />
         </div>
       </div>

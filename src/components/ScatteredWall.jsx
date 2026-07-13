@@ -1,22 +1,30 @@
 import { useEffect, useRef, useState } from "react";
-import Placeholder from "./Placeholder";
+import Photo from "./Photo";
+import workshop1 from "../assets/images/workshop-1.jpg";
+import workshop2 from "../assets/images/workshop-2.jpg";
+import workshop3 from "../assets/images/workshop-3.jpg";
+import workshop4 from "../assets/images/workshop-4.jpg";
+import workshop5 from "../assets/images/workshop-5.jpg";
+import workshop6 from "../assets/images/workshop-6.jpg";
+import workshop7 from "../assets/images/workshop-7.jpg";
+import workshop8 from "../assets/images/workshop-8.jpg";
+import workshop9 from "../assets/images/workshop-9.jpg";
 
-const CANVAS_WIDTH = 2500;
+const CANVAS_WIDTH = 2950;
 const MAX_SPEED = 9; // px per frame at the extreme edge
 
+// Each tile gets a target width; height follows the photo's own aspect
+// ratio (Photo renders h-auto) — nothing is cropped or forced into a box.
 const tiles = [
-  { x: 40, y: 40, w: 240, h: 300, rotate: -4, tone: "a" },
-  { x: 300, y: 160, w: 200, h: 260, rotate: 5, tone: "b" },
-  { x: 520, y: 20, w: 280, h: 340, rotate: -2, tone: "c" },
-  { x: 830, y: 200, w: 220, h: 280, rotate: 4, tone: "d" },
-  { x: 1080, y: 60, w: 260, h: 320, rotate: -5, tone: "a" },
-  { x: 1360, y: 220, w: 240, h: 260, rotate: 3, tone: "b" },
-  { x: 1620, y: 40, w: 220, h: 300, rotate: -3, tone: "c" },
-  { x: 1860, y: 180, w: 280, h: 320, rotate: 5, tone: "d" },
-  { x: 2140, y: 60, w: 230, h: 280, rotate: -4, tone: "b" },
-  { x: 220, y: 440, w: 200, h: 220, rotate: 3, tone: "c" },
-  { x: 950, y: 460, w: 220, h: 220, rotate: -3, tone: "a" },
-  { x: 1750, y: 460, w: 200, h: 220, rotate: 4, tone: "d" },
+  { x: 40, y: 60, width: 300, rotate: -4, src: workshop1, label: "workshop — kit &amp; flash sheets" },
+  { x: 380, y: 240, width: 210, rotate: 5, src: workshop2, label: "workshop — set your vibe" },
+  { x: 630, y: 20, width: 340, rotate: -3, src: workshop3, label: "workshop — group session" },
+  { x: 1010, y: 300, width: 250, rotate: 4, src: workshop4, label: "workshop — hand practice" },
+  { x: 1300, y: 60, width: 190, rotate: -5, src: workshop5, label: "workshop — welcome poster" },
+  { x: 1530, y: 320, width: 270, rotate: 3, src: workshop6, label: "workshop — before we start" },
+  { x: 1840, y: 40, width: 300, rotate: -4, src: workshop7, label: "workshop — live demonstration" },
+  { x: 2180, y: 300, width: 320, rotate: 4, src: workshop8, label: "workshop — full circle" },
+  { x: 2560, y: 90, width: 260, rotate: -3, src: workshop9, label: "workshop — mid-session" },
 ];
 
 export default function ScatteredWall() {
@@ -89,16 +97,15 @@ export default function ScatteredWall() {
         {tiles.map((tile, i) => (
           <div
             key={i}
-            className="absolute shadow-none"
+            className="absolute"
             style={{
               left: tile.x,
               top: tile.y,
-              width: tile.w,
-              height: tile.h,
+              width: tile.width,
               transform: `rotate(${tile.rotate}deg)`,
             }}
           >
-            <Placeholder tone={tile.tone} className="h-full w-full" />
+            <Photo src={tile.src} alt={tile.label} />
           </div>
         ))}
       </div>

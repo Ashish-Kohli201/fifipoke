@@ -1,18 +1,23 @@
 /**
- * Real photography, softened and tinted toward the ash palette. Source
- * photos are black-and-white; `mix-blend-mode: color` imposes the ash hue
- * on top of the original luminance so they read as faded, not stark mono.
+ * Real photography, softened and tinted toward the ash palette, always at
+ * its own natural aspect ratio — no aspect-ratio box, no object-fit
+ * cropping. Two layout modes:
+ *  - "stretch" (default): fills the container's width, height follows —
+ *    for masonry/grid tiles where the container should feel intentional.
+ *  - "contain": shrink-wraps to the image's intrinsic size, capped by
+ *    max-width/max-height on `className` — for the uncropped detail view.
  */
-export default function Photo({ src, alt = "", ratio, className = "", style = {} }) {
+export default function Photo({ src, alt = "", className = "", style = {}, fit = "stretch" }) {
+  const contain = fit === "contain";
   return (
     <div
-      className={`relative overflow-hidden ${className}`}
-      style={{ aspectRatio: ratio, ...style }}
+      className={`relative ${contain ? "inline-block" : "block"} ${className}`}
+      style={style}
     >
       <img
         src={src}
         alt={alt}
-        className="h-full w-full object-cover"
+        className={contain ? "block h-auto max-h-full w-auto max-w-full" : "block h-auto w-full"}
         style={{ filter: "grayscale(1) contrast(0.86) brightness(1.08)" }}
       />
       <div

@@ -106,6 +106,30 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* masonry gallery — each tile keeps its photo's natural aspect ratio,
+     nothing gets cropped or forced into a fixed box */
+  .masonry {
+    column-count: 1;
+    column-gap: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .masonry {
+      column-count: 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .masonry {
+      column-count: 3;
+    }
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+  }
 }
 
 @keyframes marquee-drift {

@@ -16,7 +16,6 @@ export default function About() {
           <Photo
             src={aboutPhoto}
             alt="Fifi at work in the studio"
-            ratio="4/5"
             className="w-full"
             style={{
               maskImage:

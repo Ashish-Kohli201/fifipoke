@@ -3,7 +3,7 @@ import { gsap } from "../lib/gsapSetup";
 import Placeholder from "./Placeholder";
 import Photo from "./Photo";
 
-export default function GalleryTile({ item, span, onOpen }) {
+export default function GalleryTile({ item, onOpen }) {
   const tileRef = useRef(null);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function GalleryTile({ item, span, onOpen }) {
   return (
     <div
       ref={tileRef}
-      className={`${span} group relative cursor-pointer overflow-hidden`}
+      className="masonry-item group relative cursor-pointer overflow-hidden"
       style={{ perspective: 800, transformStyle: "preserve-3d" }}
       onClick={() => onOpen(item)}
     >
@@ -48,12 +48,13 @@ export default function GalleryTile({ item, span, onOpen }) {
         <Photo
           src={item.photo}
           alt={item.label}
-          className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       ) : (
         <Placeholder
           tone={item.tone}
-          className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          ratio={item.ratio || "4/5"}
+          className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           label={item.label}
         />
       )}
