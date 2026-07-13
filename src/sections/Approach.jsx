@@ -5,7 +5,7 @@ import approachPhoto from "../assets/images/tattoo-3-approach.jpg";
 const pillars = [
   {
     title: "Precision",
-    body: "Every line is planned before it's placed — stencils, spacing, and skin all considered together, so the tattoo settles into the body rather than sitting on top of it.",
+    body: "Every line is planned before it's placed - stencils, spacing, and skin all considered together, so the tattoo settles into the body rather than sitting on top of it.",
   },
   {
     title: "Hygiene",

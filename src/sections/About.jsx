@@ -3,9 +3,9 @@ import Reveal from "../components/Reveal";
 import aboutPhoto from "../assets/images/about.jpg";
 
 const paragraphs = [
-  "Fifi works between handpoke and machine — two disciplines, one intention: marks that feel considered, not decorative.",
+  "Fifi works between handpoke and machine - two disciplines, one intention: marks that feel considered, not decorative.",
   "Every piece starts as a conversation. She listens first, sketches second, and treats each collaboration as a quiet negotiation between what you want and what will actually sit well on skin, years from now.",
-  "Based in New Delhi, she keeps a small, unhurried studio — one client, one sitting, full attention.",
+  "Based in New Delhi, she keeps a small, unhurried studio - one client, one sitting, full attention.",
 ];
 
 export default function About() {
